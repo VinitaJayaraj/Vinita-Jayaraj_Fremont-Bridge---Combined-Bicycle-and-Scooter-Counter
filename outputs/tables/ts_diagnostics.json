@@ -1,0 +1,46 @@
+{
+  "cutoff_date": "2026-11-30",
+  "n_calendar_days": 1430,
+  "n_complete_days": 1423,
+  "n_imputed_for_ts_tests_only": 7,
+  "adf_level": {
+    "statistic": -2.3125,
+    "p_value": 0.1679611727000372,
+    "used_lag": 22,
+    "stationary_at_5pct": false
+  },
+  "adf_diff1": {
+    "statistic": -11.0087,
+    "p_value": 6.406855032679045e-20,
+    "used_lag": 21,
+    "stationary_at_5pct": true
+  },
+  "adf_seasonal_diff7": {
+    "statistic": -9.4713,
+    "p_value": 4.098840205534872e-16,
+    "used_lag": 21,
+    "stationary_at_5pct": true
+  },
+  "adf_diff1_and_diff7": {
+    "statistic": -14.6323,
+    "p_value": 3.735291781429043e-27,
+    "used_lag": 24,
+    "stationary_at_5pct": true
+  },
+  "autocorrelations": {
+    "lag_1": 0.7675,
+    "lag_2": 0.5447,
+    "lag_3": 0.408,
+    "lag_6": 0.6711,
+    "lag_7": 0.7583,
+    "lag_14": 0.7459,
+    "lag_21": 0.7258,
+    "lag_28": 0.697
+  },
+  "stl_strength": {
+    "trend_strength": 0.7874,
+    "seasonal_strength": 0.5805,
+    "residual_std": 529.67,
+    "total_std": 1306.51
+  }
+}

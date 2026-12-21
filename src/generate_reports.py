@@ -301,18 +301,18 @@ def build_insights_report() -> Path:
     story.append(PageBreak())
     story.append(Paragraph("4. Temporal Profiles, Heatmaps &amp; Structural Break Evidence", styles["h2"]))
 
-    img_left = scaled_img(CHARTS_DIR / "06_weekday_vs_weekend_hourly.png", content_w * 0.495, 1.62 * inch)
-    img_right = scaled_img(CHARTS_DIR / "04_weekday_activity.png", content_w * 0.495, 1.62 * inch)
+    img_left = scaled_img(CHARTS_DIR / "06_weekday_vs_weekend_hourly.png", content_w * 0.495, 1.28 * inch)
+    img_right = scaled_img(CHARTS_DIR / "04_weekday_activity.png", content_w * 0.495, 1.28 * inch)
     img_row1 = Table([[img_left, img_right]], colWidths=[content_w * 0.50, content_w * 0.50])
     img_row1.setStyle(TableStyle([("ALIGN", (0, 0), (-1, -1), "CENTER"), ("LEFTPADDING", (0, 0), (-1, -1), 0), ("RIGHTPADDING", (0, 0), (-1, -1), 0), ("TOPPADDING", (0, 0), (-1, -1), 0), ("BOTTOMPADDING", (0, 0), (-1, -1), 0)]))
     story.append(img_row1)
     story.append(Paragraph("Figure 3: Weekday vs. weekend hourly profiles (left) reveal bimodal commute peaks vs. unimodal midday leisure. Weekday daily totals average 54% above weekends (right).", styles["caption"]))
 
-    story.append(scaled_img(CHARTS_DIR / "07_heatmaps_hour_month.png", content_w, 1.72 * inch))
+    story.append(scaled_img(CHARTS_DIR / "07_heatmaps_hour_month.png", content_w, 1.36 * inch))
     story.append(Paragraph("Figure 4: Weekday × Hour intensity matrix (left) pinpoints Tue–Thu 08:00 &amp; 17:00 rush windows; Year × Month heatmap (right) highlights broad 2026 ridership elevation across all 11 months.", styles["caption"]))
 
-    img_l2 = scaled_img(CHARTS_DIR / "09_outlier_analysis.png", content_w * 0.555, 1.54 * inch)
-    img_r2 = scaled_img(CHARTS_DIR / "10_sidewalk_direction_shift.png", content_w * 0.435, 1.54 * inch)
+    img_l2 = scaled_img(CHARTS_DIR / "09_outlier_analysis.png", content_w * 0.555, 1.24 * inch)
+    img_r2 = scaled_img(CHARTS_DIR / "10_sidewalk_direction_shift.png", content_w * 0.435, 1.24 * inch)
     img_row2 = Table([[img_l2, img_r2]], colWidths=[content_w * 0.56, content_w * 0.44])
     img_row2.setStyle(TableStyle([("ALIGN", (0, 0), (-1, -1), "CENTER"), ("LEFTPADDING", (0, 0), (-1, -1), 0), ("RIGHTPADDING", (0, 0), (-1, -1), 0), ("TOPPADDING", (0, 0), (-1, -1), 0), ("BOTTOMPADDING", (0, 0), (-1, -1), 0)]))
     story.append(img_row2)
@@ -336,8 +336,45 @@ def build_insights_report() -> Path:
     for txt in insights:
         story.append(Paragraph(txt, styles["bullet"]))
 
+    # Why Time Series Was Chosen & Key Concepts (selection core)
+    ts_diag = json.loads((TABLES_DIR / "ts_diagnostics.json").read_text(encoding="utf-8"))
+    fc_sum = json.loads((TABLES_DIR / "daily_forecasting_summary.json").read_text(encoding="utf-8"))
+    ac = ts_diag["autocorrelations"]
+    stl_s = ts_diag["stl_strength"]
+    adf_l = ts_diag["adf_level"]
+    adf_d = ts_diag["adf_diff1_and_diff7"]
+    sel_m = fc_sum["selected_model"]
+    sel_c = next(r for r in fc_sum["comparison_primary"] if r["Model"] == sel_m)
+    sn_c = next(r for r in fc_sum["comparison_primary"] if r["Model"] == "Seasonal Naive (Lag 7)")
+    rmse_imp = (sn_c["RMSE"] - sel_c["RMSE"]) / sn_c["RMSE"] * 100.0
+    story.append(Paragraph("6. Why Time Series Forecasting Was Chosen &amp; Important Concepts", styles["h2"]))
+    ts_style = ParagraphStyle("ts_box_txt", parent=styles["small"], fontSize=6.35, leading=7.8)
+    ts_box = Table([[Paragraph(
+        "<b>Why Time Series (Not Random Split / Plain Regression):</b> Observations are <i>chronologically dependent</i>—not i.i.d. "
+        f"(lag-1 autocorrelation <b>r<sub>1</sub>={ac['lag_1']:.3f}</b>; weekly lags <b>r<sub>7</sub>={ac['lag_7']:.3f}</b>, <b>r<sub>14</sub>={ac['lag_14']:.3f}</b>, <b>r<sub>21</sub>={ac['lag_21']:.3f}</b>). "
+        "A random train/test split would cause look-ahead data leakage (using future days to predict past days). Because only univariate <i>Total</i> is allowed and the series exhibits strong "
+        f"<b>trend ({stl_s['trend_strength']:.2f})</b> and <b>weekly seasonality ({stl_s['seasonal_strength']:.2f})</b>, time-series models are the right statistical tool.<br/>"
+        "<b>Core Concepts Applied:</b> "
+        f"<b>(1) Stationarity &amp; ADF:</b> Raw level is non-stationary (ADF={adf_l['statistic']:.2f}, <i>p</i>={adf_l['p_value']:.3f}); differencing (<i>d=1, D=1, s=7</i>) achieves stationarity (ADF={adf_d['statistic']:.2f}, <i>p</i>&lt;0.001).  "
+        "<b>(2) ACF/PACF &amp; STL Decomposition:</b> Confirm weekly period <i>s=7</i> and separate trend, weekly cycle, and noise.  "
+        f"<b>(3) Baseline Benchmarking:</b> Mandatory <i>Seasonal Naive (t−7)</i> copies last week’s same weekday (RMSE {sn_c['RMSE']:,.1f}); every model must earn complexity against it.  "
+        f"<b>(4) Rolling-Origin Validation:</b> 8 chronological 7-day folds prevent future leakage; <b>{sel_m}</b> beats baseline by <b>{rmse_imp:.1f}% RMSE</b> ({sel_c['RMSE']:,.1f}, MAE {sel_c['MAE']:,.1f}, WAPE {sel_c['WAPE']:.1f}%) "
+        "and avoids copying Thanksgiving (765) onto Dec 3.  "
+        "<b>(5) Residuals &amp; Uncertainty:</b> Near-zero lag-7 residual ACF checks confirm weekly seasonality is captured, while widening 95% prediction intervals communicate compounding forecast uncertainty across days 1–7.",
+        ts_style,
+    )]], colWidths=[content_w])
+    ts_box.setStyle(TableStyle([
+        ("BACKGROUND", (0, 0), (-1, -1), colors.HexColor("#EBF5FB")),
+        ("BOX", (0, 0), (-1, -1), 0.7, BLUE),
+        ("LEFTPADDING", (0, 0), (-1, -1), 6),
+        ("RIGHTPADDING", (0, 0), (-1, -1), 6),
+        ("TOPPADDING", (0, 0), (-1, -1), 4),
+        ("BOTTOMPADDING", (0, 0), (-1, -1), 4),
+    ]))
+    story.append(ts_box)
+
     # Limitations
-    story.append(Paragraph("6. Data Limitations &amp; Caveats", styles["h2"]))
+    story.append(Paragraph("7. Data Limitations &amp; Caveats", styles["h2"]))
     story.append(Paragraph(
         "• <b>Combined micromobility scope:</b> The official Seattle Open Data title covers combined bicycle and scooter counts; multi-year growth may reflect rising e-bike/scooter adoption alongside cycling—causal attribution requires external fleet/mode data not present in this CSV.  "
         "• <b>External drivers absent:</b> Rainfall, temperature, air quality, and public holidays (e.g., Thanksgiving Nov 26, 2026 = 765 crossings) explain large day-to-day swings but are not recorded in the counter dataset.  "

@@ -1,6 +1,6 @@
 # Final Quality-Control Checklist — Fremont Bridge Project
 
-Verified at (UTC): `2026-12-21T05:34:10.330956+00:00`
+Verified at (UTC): `2026-12-21T05:40:25.012282+00:00`
 
 | # | Verification Check | Status | Evidence |
 |---:|---|---|---|
@@ -13,7 +13,7 @@ Verified at (UTC): `2026-12-21T05:34:10.330956+00:00`
 | 7 | Seasonal Naive baseline matches actual Nov 24–30 exactly | **PASS** | expected=[2417, 1577, 765, 1047, 1987, 1202, 1777], actual=[2417, 1577, 765, 1047, 1987, 1202, 1777] |
 | 8 | Forecasting uses Total series only (no East/West predictors) | **PASS** | Verified in src/forecasting.py |
 | 9 | Hourly stretch forecast has 168 finite non-negative rows | **PASS** | shape=(168, 7), model=Hourly Seasonal Naive (Lag 168) |
-| 10 | insights_report.pdf <= 2 pages (outputs/reports & reports mirror) | **PASS** | outputs=2p, mirror=2p, size=2,017,957 bytes |
+| 10 | insights_report.pdf <= 2 pages (outputs/reports & reports mirror) | **PASS** | outputs=2p, mirror=2p, size=2,019,236 bytes |
 | 11 | technical_forecasting_report.pdf <= 2 pages (outputs/reports & reports mirror) | **PASS** | outputs=2p, mirror=2p, size=1,785,368 bytes |
 | 12 | Technical report PDF matches daily_forecast.csv 7-day total | **PASS** | Verified total=12,601 & model=SARIMA(0,1,1)(0,1,1,7) in PDF text |
 | 13 | All 4 Jupyter notebooks present with zero execution errors | **PASS** | 4 notebooks checked; errors=0 |

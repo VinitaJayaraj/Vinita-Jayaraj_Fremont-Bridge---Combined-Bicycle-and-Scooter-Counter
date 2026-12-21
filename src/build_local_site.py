@@ -72,8 +72,6 @@ def build_site() -> Path:
     raw_preview = csv_to_table_html(RAW_CSV, 25)
 
     qa_md = (TABLES / "qa_checklist.md").read_text(encoding="utf-8")
-    guide_md_path = ROOT / "reports" / "INSIGHTS_AND_TIME_SERIES_GUIDE.md"
-    guide_md = guide_md_path.read_text(encoding="utf-8") if guide_md_path.exists() else "Guide not found."
 
     page = f"""<!doctype html>
 <html lang="en">
@@ -128,7 +126,6 @@ def build_site() -> Path:
   <div class="links">
     <a href="outputs/reports/insights_report.pdf" target="_blank">📄 Insights Report PDF (2p)</a>
     <a href="outputs/reports/technical_forecasting_report.pdf" target="_blank">📊 Technical Forecasting Report PDF (2p)</a>
-    <a href="reports/INSIGHTS_AND_TIME_SERIES_GUIDE.md" download>📝 Time Series &amp; Insights Guide (.md)</a>
     <a href="outputs/forecasts/daily_forecast.csv" download>⬇ daily_forecast.csv</a>
     <a href="outputs/forecasts/hourly_forecast_dec2026.csv" download>⬇ hourly_forecast_dec2026.csv</a>
     <a href="data/raw/fremont_bridge_bicycle_counter_raw.csv" download>⬇ Raw Official CSV (4.73 MB)</a>
@@ -141,7 +138,6 @@ def build_site() -> Path:
   <button data-tab="eda">EDA Charts (11)</button>
   <button data-tab="forecasting">Forecasting & Validation</button>
   <button data-tab="reports">PDF Reports</button>
-  <button data-tab="guide">Time Series Guide (.md)</button>
   <button data-tab="hourly">Hourly Stretch (168h)</button>
   <button data-tab="quality">Data Quality & Raw CSV</button>
 </nav>
@@ -201,14 +197,6 @@ def build_site() -> Path:
         <div><h3>Task 1 — Insights Report (2p)</h3><iframe src="outputs/reports/insights_report.pdf"></iframe></div>
         <div><h3>Task 2 — Technical Forecasting Report (2p)</h3><iframe src="outputs/reports/technical_forecasting_report.pdf"></iframe></div>
       </div>
-    </div>
-  </section>
-
-  <section id="guide" class="tab">
-    <div class="panel">
-      <h2>HR / Selection Guide: Insights &amp; Why Time Series Was Chosen (.md)</h2>
-      <p style="font-size:12.5px;color:var(--muted);">Raw file: <a href="reports/INSIGHTS_AND_TIME_SERIES_GUIDE.md" target="_blank">reports/INSIGHTS_AND_TIME_SERIES_GUIDE.md</a> (mirrored at <code>outputs/reports/INSIGHTS_AND_TIME_SERIES_GUIDE.md</code>)</p>
-      <pre style="white-space:pre-wrap;font-family:Consolas,Menlo,monospace;">{html.escape(guide_md)}</pre>
     </div>
   </section>
 

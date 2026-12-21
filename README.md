@@ -45,6 +45,25 @@ A complete, reproducible Data Science project analyzing hourly and daily bicycle
 - **Raw Data Size & Provenance:** `data/raw/fremont_bridge_bicycle_counter_raw.csv` (**124,139 rows × 4 columns, 4.96 MB**), preserved unmodified with SHA-256 verification in `data/raw/dataset_metadata.json`. Because this is a public City of Seattle Open Data CSV under 5 MB, it is included in the repository for out-of-the-box reproducibility; running `python src/data_acquisition.py` re-fetches directly from the official endpoint.
 - **GitHub Repository:** https://github.com/VinitaJayaraj/Vinita-Jayaraj_Fremont-Bridge---Combined-Bicycle-and-Scooter-Counter
 
+### Data, Scope & What Each Count Column Shows
+
+| Scope Item | Value |
+|---|---|
+| **Full raw dataset span** | `2012-10-02 13:00` – `2026-11-30 23:00` (**124,139** hourly rows, 1 row/hour, Seattle local time `America/Los_Angeles`) |
+| **Excluded pre-2023 history** | **89,819** rows (before `2023-01-01`; retained untouched in `data/raw/` only) |
+| **Analysis window (in scope)** | **`2023-01-01 00:00` – `2026-11-30 23:00`** (**34,320** hourly rows; **1,430** calendar days) |
+| **Rows after cutoff (`> 2026-11-30`)** | **0** (hard cutoff enforced in code to prevent future data leakage) |
+| **Forecast target (Task 2)** | **`2026-12-01` – `2026-12-07`** (7 daily totals, univariate **`Total` only**; optional 168-hour stretch) |
+
+| Actual CSV Column Name | What the Count Shows |
+|---|---|
+| `Date` | Date and hour of the reading (Seattle local clock time, 1 row per hour). |
+| `Fremont Bridge Sidewalks, south of N 34th St Total` | **Combined bicycle (and scooter) crossings on both sidewalks** during that hour (`Total = West + East`; 0 mismatches). *Four pre-2023 values ≥ 1,000 contain commas (`1,004`–`1,097`), parsed via `thousands=","`.* |
+| `Fremont Bridge Sidewalks, south of N 34th St Cyclist West Sidewalk` | Crossings counted on the **west sidewalk** during that hour (excluded from forecasting). |
+| `Fremont Bridge Sidewalks, south of N 34th St Cyclist East Sidewalk` | Crossings counted on the **east sidewalk** during that hour (excluded from forecasting). |
+
+> **Note:** On `2025-07-01 00:00`, the East and West sidewalk shares abruptly swapped (`31.2% → 74.1%` East at 5:00 PM). The combined `Total` column remained continuous, so forecasting `Total` alone insulates predictions from this directional shift.
+
 ## Repository Structure
 
 ```
@@ -148,12 +167,22 @@ python -m http.server 8080
 
 ## Key Results Summary
 
-### Data Quality (`2023-01-01` to `2026-11-30`)
-- **34,320 hourly rows** (**1,430 calendar days**); zero duplicate rows, zero duplicate timestamps, zero missing hourly slots, zero negatives, and zero `Total != West + East` mismatches.
-- **4 Spring Forward `02:00 AM` rows (`NaN`)**: non-existent local hours in `America/Los_Angeles`; those 23-hour days remain complete and are not imputed.
-- **4 Fall Back `01:00 AM` rows**: combined repeated-hour readings (flagged and kept intact).
-- **Sensor outages excluded from daily totals (7 / 1,430 days)**: `2023-04-18` (11 `NaN` hours) and `2026-11-13 00:00` – `2026-11-18 12:00` (133 consecutive zero-logged outage hours, incl. 76 daytime hours vs. **0** outside the outage). All **352** genuine overnight zeros (`23:00–05:00`) are preserved.
-- **Complete daily observations:** **1,423 / 1,430 (99.51%)**. See `outputs/tables/data_quality_report.md` for full traceability.
+### Data Quality, Missing Data, Method & Working (`2023-01-01` to `2026-11-30`)
+- **Integrity checks:** **34,320 hourly rows** (**1,430 calendar days**); **0** duplicate rows, **0** duplicate timestamps, **0** missing hourly slots, **0** negative counts, and **0** `Total != West + East` mismatches.
+- **Complete daily observations:** **1,423 / 1,430 days (99.51%)**. Raw columns (`Total_raw`, `West_raw`, `East_raw`) are preserved side-by-side in `data/processed/` — no observations are silently deleted.
+
+| Data Issue / Category | Rows | Exact Dates / Hours | Method Used | How It Works & Why |
+|---|---:|---|---|---|
+| **Spring Forward DST (`02:00 AM`)** | 4 (`NaN`) | Mar 12 ’23; Mar 10 ’24; Mar 9 ’25; Mar 8 ’26 | Keep as `NaN`; mark day complete (**23/23 hrs**) | `02:00 AM` does not exist locally in Seattle; imputing would invent traffic. |
+| **Fall Back DST (`01:00 AM`)** | 4 (valid) | Nov 5 ’23; Nov 3 ’24; Nov 2 ’25; Nov 1 ’26 | Flag and keep intact | Counter combines both repeated `01:00 AM` hours into one row (e.g., `120` on Nov 1 ’26 vs. `19`–`35` on adjacent Sundays). |
+| **Sensor Outage (`NaN`)** | 11 (`NaN`) | `2023-04-18` (`00:00`–`10:00 AM`) | Set daily `Total = NaN` (incomplete) | Misses morning commute peak; partial sum (`1,215`) would undercount a normal Tuesday. |
+| **Sensor Outage (Logged as `0`)** | 133 (`0`) | `2026-11-13 00:00` – `2026-11-18 12:00` | Reclassify to `NaN`; set daily `Total = NaN` | Contains **76 daytime zeros** vs. **0** daytime zeros (`06:00`–`22:00`) anywhere else in 2023–2026 — clearly an outage masked as zero. |
+| **Genuine Overnight Zeros** | 352 (`0`) | Strictly `23:00`–`05:00` | Preserve unchanged as `0` | Real low late-night activity, not missing sensor data. |
+
+- **How missing days work in modeling vs. evaluation:**
+  - **EDA & validation scoring:** The **7 outage days** stay `NaN` and are **excluded** from daily averages and error metrics so partial/dead days never distort summaries or scores.
+  - **Model training only (zero leakage):** Because Holt-Winters and SARIMA need a continuous daily grid (`freq="D"`), missing days inside each training fold (ending at origin `t`) are filled **strictly causally** with the **median of the preceding 4 same-weekday observations** (`t−7, t−14, t−21, t−28` — never using future dates).
+  - Full audit log: `outputs/tables/data_quality_report.md` and `outputs/tables/flagged_hourly_records.csv`.
 
 ### Exploratory Data Analysis
 - **Total crossings (complete days):** **4,045,883** (mean **2,843.2/day**, median **2,727**, SD **1,309.3**, IQR **1,946**).
@@ -169,7 +198,6 @@ python -m http.server 8080
 - **Robustness check (8 intact pre-outage weeks ending Nov 12, 2026; 56/56 days):** `SARIMA(1,1,1)(0,1,1,7)` ranked first (RMSE **663.56**), followed closely by `SARIMA(0,1,1)(0,1,1,7)` (**685.88**) and Holt-Winters (**688.67**), all well ahead of Seasonal Naive (**894.51**).
 - **Final 7-day forecast (Dec 1–7, 2026):** **12,601** total crossings (`outputs/forecasts/daily_forecast.csv`), avoiding the Thanksgiving (`765`) and Black Friday (`1,047`) lag-7 holiday distortion present in Seasonal Naive (`10,772`).
 - **Optional hourly stretch (`s = 168`):** `Hourly Seasonal Naive (Lag 168)` achieved lowest RMSE (**69.26** crossings/hr, MAE **38.74**) across 4 rolling weekly windows (539 scored hours), saved in `outputs/forecasts/hourly_forecast_dec2026.csv`. See `notebooks/04_hourly_forecasting.ipynb` for a dedicated *"What Changed vs. Daily Forecasting?"* comparison table.
-- **Why Time Series Was Chosen:** Section 6 of `insights_report.pdf` summarizes why chronological time-series methods were selected (autocorrelation, zero look-ahead leakage, STL trend/seasonality, ADF stationarity, baseline benchmarking, rolling validation, residual ACF, and prediction intervals).
 
 ## Key Deliverables
 

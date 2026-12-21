@@ -2,6 +2,20 @@
 
 Exploratory Data Analysis and Time Series Forecasting of Fremont Bridge bicycle crossings using Python, featuring data cleaning, statistical insights, seasonal-naive benchmarking, and predictive modelling.
 
+## Quick Review & Download (Reports & Forecasts)
+
+Both 2-page reports are placed right at the repository root for instant review on the front page:
+
+| Deliverable | View on GitHub | Direct Download |
+|---|---|---|
+| **Task 1 — Insights Report PDF (2 pages)** | [insights_report.pdf](insights_report.pdf) | [Download PDF](https://github.com/VinitaJayaraj/Vinita-Jayaraj_Fremont-Bridge---Combined-Bicycle-and-Scooter-Counter/raw/main/insights_report.pdf) |
+| **Task 2 — Technical Forecasting Report PDF (2 pages)** | [technical_forecasting_report.pdf](technical_forecasting_report.pdf) | [Download PDF](https://github.com/VinitaJayaraj/Vinita-Jayaraj_Fremont-Bridge---Combined-Bicycle-and-Scooter-Counter/raw/main/technical_forecasting_report.pdf) |
+| **Final 7-Day Daily Forecast (`2026-12-01`–`07`)** | [daily_forecast.csv](outputs/forecasts/daily_forecast.csv) | [Download CSV](https://github.com/VinitaJayaraj/Vinita-Jayaraj_Fremont-Bridge---Combined-Bicycle-and-Scooter-Counter/raw/main/outputs/forecasts/daily_forecast.csv) |
+| **Optional 168-Hour Hourly Forecast** | [hourly_forecast_dec2026.csv](outputs/forecasts/hourly_forecast_dec2026.csv) | [Download CSV](https://github.com/VinitaJayaraj/Vinita-Jayaraj_Fremont-Bridge---Combined-Bicycle-and-Scooter-Counter/raw/main/outputs/forecasts/hourly_forecast_dec2026.csv) |
+| **Data-Quality Audit Report** | [data_quality_report.md](outputs/tables/data_quality_report.md) | [Download CSV](https://github.com/VinitaJayaraj/Vinita-Jayaraj_Fremont-Bridge---Combined-Bicycle-and-Scooter-Counter/raw/main/outputs/tables/data_quality_report.csv) |
+
+*(Mirror copies of both PDFs are also kept inside `reports/` and `outputs/reports/`.)*
+
 ## Project Overview
 
 A complete, reproducible Data Science project analyzing hourly and daily bicycle crossings on Seattle's Fremont Bridge (**1 January 2023 – 30 November 2026**) and forecasting daily total crossings for **1–7 December 2026** with strict historical-cutoff leakage prevention.
@@ -19,6 +33,9 @@ A complete, reproducible Data Science project analyzing hourly and daily bicycle
 ```
 .
 ├── .gitignore
+├── insights_report.pdf                 # Front-page copy: Task 1 Insights Report (2 pages)
+├── technical_forecasting_report.pdf    # Front-page copy: Task 2 Technical Report (2 pages)
+├── index.html                          # Local interactive project viewer
 ├── requirements.txt
 ├── run_all.py                          # Single-command end-to-end pipeline runner
 ├── README.md
@@ -27,7 +44,7 @@ A complete, reproducible Data Science project analyzing hourly and daily bicycle
 │   └── processed/                      # Cleaned hourly CSV + daily aggregated CSV
 ├── src/
 │   ├── config.py                       # Centralized paths, URLs, cutoffs, seeds & palette
-│   ├── data_acquisition.py             # Official download, HTTP & CSV validation
+│   ├── data_acquisition.py             # Official download, HTTP & CSV validation (--verify-only)
 │   ├── data_cleaning.py                # DST audit, outage detection & daily aggregation
 │   ├── data_quality_report.py          # Standalone auditable data-quality CSV & MD
 │   ├── exploratory_analysis.py         # Descriptive stats, yearly/monthly/weekday/hourly EDA
@@ -37,6 +54,7 @@ A complete, reproducible Data Science project analyzing hourly and daily bicycle
 │   ├── optional_hourly_forecasting.py  # Optional 168-hour weekly seasonality stretch
 │   ├── generate_reports.py             # 2-page ReportLab PDF generators
 │   ├── build_notebooks.py              # Generates & executes all 4 Jupyter notebooks
+│   ├── build_local_site.py             # Generates index.html local dashboard
 │   └── verify_project.py               # Independent automated QA checklist
 ├── notebooks/
 │   ├── 01_data_inspection.ipynb
@@ -67,7 +85,7 @@ python run_all.py --skip-optional      # Run mandatory tasks only (skip hourly s
 ```
 
 Individual modules can also be run sequentially:
-1. `python src/data_acquisition.py` — download & validate raw official CSV
+1. `python src/data_acquisition.py` — download & validate raw official CSV (use `--verify-only` to validate the existing local copy without downloading)
 2. `python src/data_cleaning.py` — clean hourly data, handle DST/outages, aggregate daily
 3. `python src/data_quality_report.py` — generate `outputs/tables/data_quality_report.{csv,md}`
 4. `python src/exploratory_analysis.py` — generate EDA statistics, tables & charts
@@ -77,6 +95,13 @@ Individual modules can also be run sequentially:
 8. `python src/generate_reports.py` — generate both verified 2-page PDF reports
 9. `python src/build_notebooks.py` — build & execute all four Jupyter notebooks
 10. `python src/verify_project.py` — run independent QA assertions & update `qa_checklist.md`
+
+### Local Interactive Viewer
+```bash
+python src/build_local_site.py
+python -m http.server 8080
+# Open http://localhost:8080/ in your browser (side-by-side PDFs, all 19 charts, tables & raw CSV preview)
+```
 
 ## Key Results Summary
 
@@ -100,12 +125,13 @@ Individual modules can also be run sequentially:
   - **Mandatory Baseline:** `Seasonal Naive (Lag 7)` — MAE **687.35**, RMSE **967.06**, MAPE **34.23%**, WAPE **22.56%**.
 - **Robustness check (8 intact pre-outage weeks ending Nov 12, 2026; 56/56 days):** `SARIMA(1,1,1)(0,1,1,7)` ranked first (RMSE **663.56**), followed closely by `SARIMA(0,1,1)(0,1,1,7)` (**685.88**) and Holt-Winters (**688.67**), all well ahead of Seasonal Naive (**894.51**).
 - **Final 7-day forecast (Dec 1–7, 2026):** **12,601** total crossings (`outputs/forecasts/daily_forecast.csv`), avoiding the Thanksgiving (`765`) and Black Friday (`1,047`) lag-7 holiday distortion present in Seasonal Naive (`10,772`).
-- **Optional hourly stretch (`s = 168`):** `Hourly Seasonal Naive (Lag 168)` achieved lowest RMSE (**69.26** crossings/hr, MAE **38.74**) across 4 rolling weekly windows (539 scored hours), saved in `outputs/forecasts/hourly_forecast_dec2026.csv`.
+- **Optional hourly stretch (`s = 168`):** `Hourly Seasonal Naive (Lag 168)` achieved lowest RMSE (**69.26** crossings/hr, MAE **38.74**) across 4 rolling weekly windows (539 scored hours), saved in `outputs/forecasts/hourly_forecast_dec2026.csv`. See `notebooks/04_hourly_forecasting.ipynb` for a dedicated *"What Changed vs. Daily Forecasting?"* comparison table.
+- **Why Time Series Was Chosen:** Section 6 of `insights_report.pdf` summarizes why chronological time-series methods were selected (autocorrelation, zero look-ahead leakage, STL trend/seasonality, ADF stationarity, baseline benchmarking, rolling validation, residual ACF, and prediction intervals).
 
 ## Key Deliverables
 
-- **Task 1 Report (2 pages):** `outputs/reports/insights_report.pdf` (mirrored in `reports/`)
-- **Task 2 Report (2 pages):** `outputs/reports/technical_forecasting_report.pdf` (mirrored in `reports/`)
+- **Task 1 Report (2 pages):** `insights_report.pdf` *(also in `reports/` and `outputs/reports/`)*
+- **Task 2 Report (2 pages):** `technical_forecasting_report.pdf` *(also in `reports/` and `outputs/reports/`)*
 - **Forecast CSVs:** `outputs/forecasts/daily_forecast.csv`, `outputs/forecasts/hourly_forecast_dec2026.csv`
 - **Data-Quality & QA:** `outputs/tables/data_quality_report.md`, `outputs/tables/qa_checklist.md`
 - **Executed Notebooks:** `notebooks/01_data_inspection.ipynb` – `04_hourly_forecasting.ipynb`

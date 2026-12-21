@@ -196,6 +196,17 @@ def build_nb04() -> nbformat.NotebookNode:
         ("md", "# 04 — Optional Stretch: Hourly Time Series Forecasting (168 Hours)\n\n"
                "Forecasts hourly `Total` bicycle crossings for **2026-12-01 00:00 through 2026-12-07 23:00** (`168` consecutive hours) "
                "using weekly hourly seasonality `s = 168`, evaluated chronologically over 4 rolling weekly windows."),
+        ("md", "## What Changed vs. Daily Forecasting?\n\n"
+               "| Aspect | Daily Forecasting (`03_daily_forecasting.ipynb`) | Hourly Forecasting (This Notebook) | Why It Changed |\n"
+               "|---|---|---|---|\n"
+               "| **Horizon** | 7 days | **168 hours** (7 × 24) | 24× longer forecast horizon increases variance and complexity |\n"
+               "| **Seasonal Period (`s`)** | `s = 7` | **`s = 168`** (hour-of-week) | Must capture both diurnal peaks (08:00/17:00) and weekday/weekend shift |\n"
+               "| **Model Family** | Seasonal Naive, 4W Mean, Holt-Winters, SARIMA | Hourly Seasonal Naive, 4W Same-Hour Mean, EWMA Profile, Holt-Winters (`s=168`) | Standard SARIMAX with `s=168` is computationally expensive; profile & lag models are more robust and transparent |\n"
+               "| **Validation Folds** | 8 weekly folds (50 complete days) | **4 weekly folds** (539 scored hours) | Balances runtime while preserving strict chronological out-of-sample testing |\n"
+               "| **Imputation Rule** | Causal 4-week same-weekday median | **Causal 4-week same-weekday-hour median** | Preserves hour-of-day shape without future leakage |\n"
+               "| **MAPE Handling** | Standard `MAPE` (all daily actuals ≥ 105) | **`MAPE_gt1`**, `sMAPE`, and `WAPE` | Prevents division by zero on **352** genuine overnight zero hours and tiny 1–5 counts |\n"
+               "| **DST Effects** | Spring Forward = valid 23-hour complete day | Single `02:00 AM` slot is `NaN`; Fall Back `01:00 AM` row spikes (~2×) | Hourly lag-168 alignment is directly sensitive to clock transitions |\n"
+               "| **Winning Model** | `SARIMA(0,1,1)(0,1,1,7)` (−23.4% RMSE vs. baseline) | **`Hourly Seasonal Naive (Lag 168)`** (RMSE `69.26`) | Fitting 168 seasonal states in `Holt-Winters (s=168)` overfits overnight noise (RMSE `105.21`), so the simpler lag-168 baseline wins honestly |"),
         ("code", "import json\nfrom pathlib import Path\nimport pandas as pd\nfrom IPython.display import Image, display\n\n"
                  "PROJECT_ROOT = Path.cwd().parent if Path.cwd().name == 'notebooks' else Path.cwd()\n"
                  "TABLES = PROJECT_ROOT / 'outputs' / 'tables'\n"

@@ -16,6 +16,23 @@ Both 2-page reports are placed right at the repository root for instant review o
 
 *(Mirror copies of both PDFs are also kept inside `reports/` and `outputs/reports/`.)*
 
+## Why These Algorithms & Methods Were Chosen
+
+Because observations are **chronologically dependent** (lag-1 autocorrelation `r₁ = 0.768`; weekly lag `r₇ = 0.758`, `r₁₄ = 0.746`, `r₂₁ = 0.726`) and the task allows **only the univariate `Total` column**, this problem requires **time-series forecasting** rather than random train/test splits or plain cross-sectional regression (which would cause look-ahead data leakage).
+
+| Algorithm / Method | Why It Was Chosen | Key Result & Decision |
+|---|---|---|
+| **`SARIMA(0,1,1)(0,1,1,7)`** | Parsimonious weekly "airline" model: combines first + seasonal differencing (ADF `−2.31 → −14.63`, `p < 0.001`) with 2 moving-average terms to smooth shocks while capturing `s = 7` seasonality. | **Selected (Daily)** — Best primary 8-fold accuracy: **RMSE `740.78`**, **MAE `524.56`**, **WAPE `17.21%`** (**−23.4% RMSE vs. baseline**); avoids copying Thanksgiving (`765`) onto Dec 3. |
+| **`Seasonal Naive (Lag 7)`** | Mandatory benchmark (`F(t) = Y(t − 7)`): every complex model must beat *"same weekday last week"* to justify its complexity. | **Baseline** — RMSE `967.06`, MAE `687.35` (`0/8` folds won). |
+| **`Holt-Winters Additive (Damped & No Trend, s=7)`** | Non-Box-Jenkins exponential smoothing benchmark that weights recent levels and weekly cycles exponentially. | Strong runner-up — RMSE `741.13` (damped) / `741.64` (no trend), confirming smoothing consistently beats lag-7 copying. |
+| **`SARIMA(1,1,1)(0,1,1,7)`** | Tests whether adding an `AR(1)` term captures short-lag multi-day weather persistence remaining in `(0,1,1)`. | White-noise residuals (Ljung-Box `p = 0.80` at lag 14); **#1 on intact pre-outage check** (RMSE `663.56`), higher variance on primary window (`795.29`). |
+| **`4-Week Same-Weekday Mean`** | Simple multi-week averaging baseline to dampen single-day holiday/weather anomalies without fitting parametric models. | RMSE `902.22` (−6.7% vs. Seasonal Naive); confirms parametric smoothing adds clear value. |
+| **`Hourly Seasonal Naive (Lag 168)`** *(Stretch)* | Tested alongside 4W Mean, EWMA Profile, and `Holt-Winters (s=168)` because standard `SARIMAX` at `s=168` is heavy and prone to overfitting. | **Selected (Hourly)** — RMSE **`69.26`**, MAE **`38.74`**; simpler baseline beat `Holt-Winters (s=168)` (`105.21`), which overfit overnight variance. |
+| **Chronological Rolling-Origin Validation (8 folds)** | Prevents future data leakage and checks stability across multiple weeks rather than relying on one favorable split. | Confirmed `SARIMA(0,1,1)(0,1,1,7)` leads on both pooled (`740.8`) and mean fold RMSE (`665.1 ± 336.4`). |
+| **STL + ADF + ACF/PACF + Ljung-Box** | Statistically justifies trend (`0.79`), seasonality (`0.58`), differencing (`d=1, D=1`), seasonal lag (`s=7`), and residual adequacy. | All model orders derived from evidence, not guesswork. |
+| **Causal Same-Weekday Median Imputation** | Fills the 7 sensor-outage days (`2023-04-18`; `2026-11-13`–`18`) strictly using past lag-7/14/21/28 values *inside training only*. | Zero leakage; outage days are **excluded** from EDA totals and validation scoring. |
+| **Univariate `Total` Only (No East/West)** | Matches task rule *and* protects forecasts from the abrupt `2025-07-01` West↔East sidewalk split reversal (`31.2% → 74.1%` East at 5 PM). | Guarantees continuous, clean target series with zero arithmetic mismatches. |
+
 ## Project Overview
 
 A complete, reproducible Data Science project analyzing hourly and daily bicycle crossings on Seattle's Fremont Bridge (**1 January 2023 – 30 November 2026**) and forecasting daily total crossings for **1–7 December 2026** with strict historical-cutoff leakage prevention.

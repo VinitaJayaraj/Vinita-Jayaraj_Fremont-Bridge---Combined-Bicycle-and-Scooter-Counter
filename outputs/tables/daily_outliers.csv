@@ -1,0 +1,2 @@
+Date,value,z_score,is_iqr_low,is_iqr_high,is_z_outlier
+2026-07-06,6755.0,2.9876840325896596,False,True,False

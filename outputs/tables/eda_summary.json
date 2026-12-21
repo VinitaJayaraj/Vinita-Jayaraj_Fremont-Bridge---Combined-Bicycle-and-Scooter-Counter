@@ -1,0 +1,277 @@
+{
+  "total_crossings_all_valid_hours": 4048791,
+  "total_crossings_complete_days": 4045883,
+  "descriptive_daily": {
+    "Series": "Daily Total (complete days)",
+    "Count": 1423,
+    "Mean": 2843.21,
+    "Median": 2727.0,
+    "Mode": 1765.0,
+    "Std": 1309.31,
+    "Variance": 1714282.87,
+    "Min": 105.0,
+    "Q1": 1821.5,
+    "Q3": 3767.5,
+    "IQR": 1946.0,
+    "Max": 6755.0,
+    "Skewness": 0.245
+  },
+  "descriptive_hourly": {
+    "Series": "Hourly Total (cleaned)",
+    "Count": 34172,
+    "Mean": 118.48,
+    "Median": 74.0,
+    "Mode": 3.0,
+    "Std": 130.97,
+    "Variance": 17152.88,
+    "Min": 0.0,
+    "Q1": 19.0,
+    "Q3": 173.0,
+    "IQR": 154.0,
+    "Max": 951.0,
+    "Skewness": 1.771
+  },
+  "yearly_summary": [
+    {
+      "year": 2023,
+      "Complete_Days": 364,
+      "Total_Crossings": 901711.0,
+      "Avg_Daily": 2477.228021978022,
+      "Median_Daily": 2349.0,
+      "Std_Daily": 1161.5425054382974,
+      "Coverage_Note": "Jan-Dec (364/365)",
+      "YoY_Avg_Daily_Pct": NaN,
+      "Complete_Days_JanNov": 333,
+      "Total_Crossings_JanNov": 862408.0,
+      "Avg_Daily_JanNov": 2589.813813813814,
+      "Median_Daily_JanNov": 2473.0,
+      "YoY_Total_JanNov_Pct": NaN,
+      "YoY_AvgDaily_JanNov_Pct": NaN
+    },
+    {
+      "year": 2024,
+      "Complete_Days": 366,
+      "Total_Crossings": 933596.0,
+      "Avg_Daily": 2550.808743169399,
+      "Median_Daily": 2515.5,
+      "Std_Daily": 1138.684028493096,
+      "Coverage_Note": "Jan-Dec (366/366)",
+      "YoY_Avg_Daily_Pct": 2.9702845494467,
+      "Complete_Days_JanNov": 335,
+      "Total_Crossings_JanNov": 889981.0,
+      "Avg_Daily_JanNov": 2656.6597014925374,
+      "Median_Daily_JanNov": 2619.0,
+      "YoY_Total_JanNov_Pct": 3.1972106010148327,
+      "YoY_AvgDaily_JanNov_Pct": 2.5811078511580376
+    },
+    {
+      "year": 2025,
+      "Complete_Days": 365,
+      "Total_Crossings": 1029510.0,
+      "Avg_Daily": 2820.5753424657532,
+      "Median_Daily": 2714.0,
+      "Std_Daily": 1267.0612936704404,
+      "Coverage_Note": "Jan-Dec (365/365)",
+      "YoY_Avg_Daily_Pct": 10.575728188902445,
+      "Complete_Days_JanNov": 334,
+      "Total_Crossings_JanNov": 981494.0,
+      "Avg_Daily_JanNov": 2938.604790419162,
+      "Median_Daily_JanNov": 2928.0,
+      "YoY_Total_JanNov_Pct": 10.282579066294684,
+      "YoY_AvgDaily_JanNov_Pct": 10.612766428768605
+    },
+    {
+      "year": 2026,
+      "Complete_Days": 328,
+      "Total_Crossings": 1181066.0,
+      "Avg_Daily": 3600.810975609756,
+      "Median_Daily": 3593.5,
+      "Std_Daily": 1378.9849880212757,
+      "Coverage_Note": "Jan-Nov (328/334)",
+      "YoY_Avg_Daily_Pct": 27.662286534133806,
+      "Complete_Days_JanNov": 328,
+      "Total_Crossings_JanNov": 1181066.0,
+      "Avg_Daily_JanNov": 3600.810975609756,
+      "Median_Daily_JanNov": 3593.5,
+      "YoY_Total_JanNov_Pct": 20.33349159546569,
+      "YoY_AvgDaily_JanNov_Pct": 22.534714002699797
+    }
+  ],
+  "peak_month": {
+    "month": "Jul",
+    "avg_daily": 4062.05
+  },
+  "trough_month": {
+    "month": "Dec",
+    "avg_daily": 1407.89
+  },
+  "summer_to_winter_ratio": 2.89,
+  "top_weekday": {
+    "day": "Tuesday",
+    "mean": 3514.77
+  },
+  "lowest_weekday": {
+    "day": "Sunday",
+    "mean": 1920.5
+  },
+  "weekday_vs_weekend": {
+    "weekday_count": 1016,
+    "weekday_mean": 3160.26,
+    "weekday_median": 3164.0,
+    "weekday_std": 1276.52,
+    "weekend_count": 407,
+    "weekend_mean": 2051.74,
+    "weekend_median": 2014.0,
+    "weekend_std": 1025.16,
+    "weekday_to_weekend_ratio": 1.54,
+    "pct_higher_weekday_vs_weekend": 54.03,
+    "welch_t_stat": 17.133,
+    "welch_p_value": 2.336581754710851e-57,
+    "mann_whitney_u": 306467.5,
+    "mann_whitney_p_value": 5.615806202623049e-46
+  },
+  "hourly_peaks": {
+    "weekday_morning_peak_hour": 8,
+    "weekday_morning_peak_mean": 370.61,
+    "weekday_evening_peak_hour": 17,
+    "weekday_evening_peak_mean": 420.75,
+    "weekend_peak_hour": 14,
+    "weekend_peak_mean": 190.18
+  },
+  "daily_outliers": {
+    "series": "Daily Total",
+    "n_total": 1423,
+    "q1": 1821.5,
+    "q3": 3767.5,
+    "iqr": 1946.0,
+    "iqr_lower_fence": -1097.5,
+    "iqr_upper_fence": 6686.5,
+    "iqr_low_count": 0,
+    "iqr_high_count": 1,
+    "z_gt_3_count": 0,
+    "z_pos_gt_3_count": 0,
+    "z_neg_lt_m3_count": 0,
+    "top_5_high": [
+      {
+        "timestamp": "2026-07-06 00:00:00",
+        "value": 6755.0,
+        "z_score": 2.99
+      },
+      {
+        "timestamp": "2026-06-02 00:00:00",
+        "value": 6228.0,
+        "z_score": 2.59
+      },
+      {
+        "timestamp": "2026-07-14 00:00:00",
+        "value": 6227.0,
+        "z_score": 2.58
+      },
+      {
+        "timestamp": "2026-08-11 00:00:00",
+        "value": 6099.0,
+        "z_score": 2.49
+      },
+      {
+        "timestamp": "2026-06-24 00:00:00",
+        "value": 6055.0,
+        "z_score": 2.45
+      }
+    ],
+    "top_5_low": [
+      {
+        "timestamp": "2023-12-25 00:00:00",
+        "value": 105.0,
+        "z_score": -2.09
+      },
+      {
+        "timestamp": "2024-12-25 00:00:00",
+        "value": 140.0,
+        "z_score": -2.06
+      },
+      {
+        "timestamp": "2024-01-13 00:00:00",
+        "value": 232.0,
+        "z_score": -1.99
+      },
+      {
+        "timestamp": "2025-12-25 00:00:00",
+        "value": 375.0,
+        "z_score": -1.89
+      },
+      {
+        "timestamp": "2023-04-09 00:00:00",
+        "value": 376.0,
+        "z_score": -1.88
+      }
+    ]
+  },
+  "hourly_outliers": {
+    "series": "Hourly Total",
+    "n_total": 34172,
+    "q1": 19.0,
+    "q3": 173.0,
+    "iqr": 154.0,
+    "iqr_lower_fence": -212.0,
+    "iqr_upper_fence": 404.0,
+    "iqr_low_count": 0,
+    "iqr_high_count": 1491,
+    "z_gt_3_count": 659,
+    "z_pos_gt_3_count": 659,
+    "z_neg_lt_m3_count": 0,
+    "top_5_high": [
+      {
+        "timestamp": "2026-05-28 17:00:00",
+        "value": 951.0,
+        "z_score": 6.36
+      },
+      {
+        "timestamp": "2026-07-14 17:00:00",
+        "value": 911.0,
+        "z_score": 6.05
+      },
+      {
+        "timestamp": "2026-06-02 17:00:00",
+        "value": 910.0,
+        "z_score": 6.04
+      },
+      {
+        "timestamp": "2026-08-18 17:00:00",
+        "value": 877.0,
+        "z_score": 5.79
+      },
+      {
+        "timestamp": "2025-05-06 17:00:00",
+        "value": 856.0,
+        "z_score": 5.63
+      }
+    ],
+    "top_5_low": [
+      {
+        "timestamp": "2023-01-02 03:00:00",
+        "value": 0.0,
+        "z_score": -0.9
+      },
+      {
+        "timestamp": "2023-01-02 05:00:00",
+        "value": 0.0,
+        "z_score": -0.9
+      },
+      {
+        "timestamp": "2023-01-05 03:00:00",
+        "value": 0.0,
+        "z_score": -0.9
+      },
+      {
+        "timestamp": "2023-01-09 02:00:00",
+        "value": 0.0,
+        "z_score": -0.9
+      },
+      {
+        "timestamp": "2023-01-11 03:00:00",
+        "value": 0.0,
+        "z_score": -0.9
+      }
+    ]
+  }
+}

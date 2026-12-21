@@ -1,0 +1,5 @@
+Series,Count,Mean,Median,Mode,Std,Variance,Min,Q1,Q3,IQR,Max,Skewness
+Hourly Total (cleaned),34172,118.48,74.0,3.0,130.97,17152.88,0.0,19.0,173.0,154.0,951.0,1.771
+Hourly West Sidewalk (cleaned),34172,62.71,34.0,2.0,78.85,6217.07,0.0,8.0,88.0,80.0,630.0,2.3
+Hourly East Sidewalk (cleaned),34172,55.77,35.0,1.0,68.28,4662.23,0.0,9.0,78.0,69.0,722.0,2.891
+Daily Total (complete days),1423,2843.21,2727.0,1765.0,1309.31,1714282.87,105.0,1821.5,3767.5,1946.0,6755.0,0.245

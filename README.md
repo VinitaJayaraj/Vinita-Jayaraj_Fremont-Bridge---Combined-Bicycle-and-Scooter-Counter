@@ -88,37 +88,63 @@ A complete, reproducible Data Science project analyzing hourly and daily bicycle
 
 ## Quickstart & Reproducibility
 
-```bash
-# 1. Install dependencies
-pip install -r requirements.txt
+**Prerequisites:** Python **3.10+** *(tested on Python 3.13.2)* and `git`. Internet access is optional because the unmodified official raw CSV (`data/raw/fremont_bridge_bicycle_counter_raw.csv`, 4.96 MB) is already included.
 
-# 2. Run the entire end-to-end workflow (uses fixed RANDOM_SEED=42 from src/config.py)
+### 1. Clone & Set Up Virtual Environment
+```bash
+git clone https://github.com/VinitaJayaraj/Vinita-Jayaraj_Fremont-Bridge---Combined-Bicycle-and-Scooter-Counter.git
+cd Vinita-Jayaraj_Fremont-Bridge---Combined-Bicycle-and-Scooter-Counter
+
+# Windows (PowerShell)
+python -m venv .venv
+.\.venv\Scripts\Activate.ps1
+
+# macOS / Linux
+python3 -m venv .venv
+source .venv/bin/activate
+```
+
+### 2. Install Dependencies
+```bash
+pip install -r requirements.txt
+```
+
+### 3. Run the Full End-to-End Pipeline
+All paths, dates, strict cutoff (`2026-11-30`), and `RANDOM_SEED = 42` are centralized in `src/config.py`.
+```bash
 python run_all.py
 
-# Optional flags:
-python run_all.py --skip-download      # Reuse verified local raw CSV
+# Useful optional flags (can be combined):
+python run_all.py --skip-download      # Reuse included/verified local raw CSV (works offline)
 python run_all.py --skip-notebooks     # Skip re-executing Jupyter notebooks
-python run_all.py --skip-optional      # Run mandatory tasks only (skip hourly stretch)
+python run_all.py --skip-optional      # Run mandatory tasks only (skip 168-hour stretch)
 ```
 
-Individual modules can also be run sequentially:
-1. `python src/data_acquisition.py` — download & validate raw official CSV (use `--verify-only` to validate the existing local copy without downloading)
-2. `python src/data_cleaning.py` — clean hourly data, handle DST/outages, aggregate daily
+### 4. Step-by-Step Execution (Optional)
+Run individual stages in order if inspecting or modifying one step:
+1. `python src/data_acquisition.py` — download & validate raw official CSV *(flags: `--verify-only` to validate local copy without downloading; `--local-fallback <path>` to import an unmodified manual CSV export)*
+2. `python src/data_cleaning.py` — inspect, apply DST/outage rules, clean hourly data & aggregate daily
 3. `python src/data_quality_report.py` — generate `outputs/tables/data_quality_report.{csv,md}`
-4. `python src/exploratory_analysis.py` — generate EDA statistics, tables & charts
-5. `python src/forecasting.py` — run diagnostics, 8-fold validation & 7-day forecast
-6. `python src/forecasting_diagnostics.py` — cross-fold variability, horizon errors & residuals
-7. `python src/optional_hourly_forecasting.py` — optional 168-hour forecast
-8. `python src/generate_reports.py` — generate both verified 2-page PDF reports
-9. `python src/build_notebooks.py` — build & execute all four Jupyter notebooks
-10. `python src/verify_project.py` — run independent QA assertions & update `qa_checklist.md`
+4. `python src/exploratory_analysis.py` — compute EDA tables & save charts `01`–`11`
+5. `python src/forecasting.py` — run diagnostics, 8-fold rolling validation, final 7-day forecast & charts `12`–`16`
+6. `python src/forecasting_diagnostics.py` — cross-fold variability, horizon errors, residual checks & charts `18`–`19`
+7. `python src/optional_hourly_forecasting.py` — optional 168-hour forecast & chart `17`
+8. `python src/generate_reports.py` — regenerate both 2-page PDFs in `outputs/reports/` and `reports/` *(copy to repo root if updating front-page PDFs)*
+9. `python src/build_notebooks.py` — rebuild & execute all four Jupyter notebooks top-to-bottom
+10. `python src/verify_project.py` — run 14 independent QA assertions & update `outputs/tables/qa_checklist.md`
 
-### Local Interactive Viewer
+### 5. Browse Notebooks or Local Interactive Site
 ```bash
+# Option A: Open executed Jupyter notebooks
+jupyter notebook notebooks/
+
+# Option B: Build & launch the local interactive viewer (side-by-side PDFs, 19 charts, tables & raw CSV preview)
 python src/build_local_site.py
 python -m http.server 8080
-# Open http://localhost:8080/ in your browser (side-by-side PDFs, all 19 charts, tables & raw CSV preview)
+# Open http://localhost:8080/ in your browser
 ```
+
+> **Manual Data Download Fallback:** If automated download is blocked by a firewall/proxy, download the CSV directly from the [official Seattle Open Data page](https://cos-data.seattle.gov/Transportation/Fremont-Bridge-Combined-Bicycle-and-Scooter-Counte/65db-xm6k/data_preview) (or `rows.csv?accessType=DOWNLOAD`), save it unmodified to `data/raw/fremont_bridge_bicycle_counter_raw.csv`, and verify with `python src/data_acquisition.py --verify-only`.
 
 ## Key Results Summary
 

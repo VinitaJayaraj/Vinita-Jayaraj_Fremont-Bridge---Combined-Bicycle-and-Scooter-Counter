@@ -1,0 +1,43 @@
+Forecast_Date,Day_of_Week,Model,Predicted_Raw,Predicted_Rounded,Lower_95,Upper_95
+2026-12-01,Tuesday,Seasonal Naive (Lag 7),2417.0,2417,333,4501
+2026-12-02,Wednesday,Seasonal Naive (Lag 7),1577.0,1577,0,3661
+2026-12-03,Thursday,Seasonal Naive (Lag 7),765.0,765,0,2849
+2026-12-04,Friday,Seasonal Naive (Lag 7),1047.0,1047,0,3131
+2026-12-05,Saturday,Seasonal Naive (Lag 7),1987.0,1987,0,4071
+2026-12-06,Sunday,Seasonal Naive (Lag 7),1202.0,1202,0,3286
+2026-12-07,Monday,Seasonal Naive (Lag 7),1777.0,1777,0,3861
+2026-12-01,Tuesday,4-Week Same-Weekday Mean,3203.38,3203,1489,4918
+2026-12-02,Wednesday,4-Week Same-Weekday Mean,3252.75,3253,1539,4967
+2026-12-03,Thursday,4-Week Same-Weekday Mean,3083.5,3084,1369,4798
+2026-12-04,Friday,4-Week Same-Weekday Mean,2206.5,2206,492,3921
+2026-12-05,Saturday,4-Week Same-Weekday Mean,2091.5,2092,377,3806
+2026-12-06,Sunday,4-Week Same-Weekday Mean,1684.75,1685,0,3399
+2026-12-07,Monday,4-Week Same-Weekday Mean,2665.5,2666,951,4380
+2026-12-01,Tuesday,"Holt-Winters (Add, No Trend)",2511.02,2511,1171,3728
+2026-12-02,Wednesday,"Holt-Winters (Add, No Trend)",2421.37,2421,1127,3768
+2026-12-03,Thursday,"Holt-Winters (Add, No Trend)",2317.16,2317,895,3788
+2026-12-04,Friday,"Holt-Winters (Add, No Trend)",1616.1,1616,164,3063
+2026-12-05,Saturday,"Holt-Winters (Add, No Trend)",1109.49,1109,0,2622
+2026-12-06,Sunday,"Holt-Winters (Add, No Trend)",832.36,832,0,2395
+2026-12-07,Monday,"Holt-Winters (Add, No Trend)",1974.15,1974,364,3589
+2026-12-01,Tuesday,"Holt-Winters (Add, Damped)",2511.37,2511,1170,3730
+2026-12-02,Wednesday,"Holt-Winters (Add, Damped)",2422.08,2422,1125,3770
+2026-12-03,Thursday,"Holt-Winters (Add, Damped)",2316.9,2317,893,3790
+2026-12-04,Friday,"Holt-Winters (Add, Damped)",1614.69,1615,160,3064
+2026-12-05,Saturday,"Holt-Winters (Add, Damped)",1108.4,1108,0,2624
+2026-12-06,Sunday,"Holt-Winters (Add, Damped)",830.95,831,0,2399
+2026-12-07,Monday,"Holt-Winters (Add, Damped)",1975.76,1976,360,3597
+2026-12-01,Tuesday,"SARIMA(0,1,1)(0,1,1,7)",2510.84,2511,1241,3781
+2026-12-02,Wednesday,"SARIMA(0,1,1)(0,1,1,7)",2433.03,2433,1094,3772
+2026-12-03,Thursday,"SARIMA(0,1,1)(0,1,1,7)",2331.55,2332,927,3736
+2026-12-04,Friday,"SARIMA(0,1,1)(0,1,1,7)",1595.47,1595,129,3062
+2026-12-05,Saturday,"SARIMA(0,1,1)(0,1,1,7)",1058.57,1059,0,2586
+2026-12-06,Sunday,"SARIMA(0,1,1)(0,1,1,7)",744.44,744,0,2329
+2026-12-07,Monday,"SARIMA(0,1,1)(0,1,1,7)",1926.95,1927,286,3567
+2026-12-01,Tuesday,"SARIMA(1,1,1)(0,1,1,7)",2624.51,2625,1409,3840
+2026-12-02,Wednesday,"SARIMA(1,1,1)(0,1,1,7)",2673.64,2674,1324,4024
+2026-12-03,Thursday,"SARIMA(1,1,1)(0,1,1,7)",2616.27,2616,1222,4011
+2026-12-04,Friday,"SARIMA(1,1,1)(0,1,1,7)",1884.73,1885,466,3303
+2026-12-05,Saturday,"SARIMA(1,1,1)(0,1,1,7)",1353.4,1353,0,2790
+2026-12-06,Sunday,"SARIMA(1,1,1)(0,1,1,7)",1038.72,1039,0,2491
+2026-12-07,Monday,"SARIMA(1,1,1)(0,1,1,7)",2241.52,2242,774,3709

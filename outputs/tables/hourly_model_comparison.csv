@@ -1,0 +1,5 @@
+Model,N_Folds,N_Hours_Scored,MAE,RMSE,MAPE_gt1,sMAPE,WAPE
+Hourly Seasonal Naive (Lag 168),4,539,38.74,69.26,63.25,34.58,37.16
+4-Week Same-Hour Mean,4,539,39.18,71.18,62.52,32.91,37.58
+EWMA Same-Hour Profile (8W),4,539,40.73,73.41,65.12,33.79,39.07
+Holt-Winters Additive (s=168),4,539,65.92,105.21,93.46,52.68,63.23

@@ -1,0 +1,56 @@
+{
+  "cutoff_timestamp": "2026-11-30 23:00:00",
+  "forecast_horizon_hours": 168,
+  "selected_model": "Hourly Seasonal Naive (Lag 168)",
+  "comparison": [
+    {
+      "Model": "Hourly Seasonal Naive (Lag 168)",
+      "N_Folds": 4,
+      "N_Hours_Scored": 539,
+      "MAE": 38.74,
+      "RMSE": 69.26,
+      "MAPE_gt1": 63.25,
+      "sMAPE": 34.58,
+      "WAPE": 37.16
+    },
+    {
+      "Model": "4-Week Same-Hour Mean",
+      "N_Folds": 4,
+      "N_Hours_Scored": 539,
+      "MAE": 39.18,
+      "RMSE": 71.18,
+      "MAPE_gt1": 62.52,
+      "sMAPE": 32.91,
+      "WAPE": 37.58
+    },
+    {
+      "Model": "EWMA Same-Hour Profile (8W)",
+      "N_Folds": 4,
+      "N_Hours_Scored": 539,
+      "MAE": 40.73,
+      "RMSE": 73.41,
+      "MAPE_gt1": 65.12,
+      "sMAPE": 33.79,
+      "WAPE": 39.07
+    },
+    {
+      "Model": "Holt-Winters Additive (s=168)",
+      "N_Folds": 4,
+      "N_Hours_Scored": 539,
+      "MAE": 65.92,
+      "RMSE": 105.21,
+      "MAPE_gt1": 93.46,
+      "sMAPE": 52.68,
+      "WAPE": 63.23
+    }
+  ],
+  "daily_sum_implied_by_hourly_forecast": {
+    "2026-12-01": 2417,
+    "2026-12-02": 1577,
+    "2026-12-03": 765,
+    "2026-12-04": 1047,
+    "2026-12-05": 1987,
+    "2026-12-06": 1202,
+    "2026-12-07": 1777
+  }
+}

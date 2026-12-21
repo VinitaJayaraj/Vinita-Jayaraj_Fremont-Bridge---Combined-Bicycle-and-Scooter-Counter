@@ -1,0 +1,43 @@
+Model,Horizon_Day,N_Scored,MAE,RMSE
+4-Week Same-Weekday Mean,1,7,674.12,899.3
+4-Week Same-Weekday Mean,2,7,764.07,1002.25
+4-Week Same-Weekday Mean,3,8,674.75,1147.76
+4-Week Same-Weekday Mean,4,7,927.79,1074.96
+4-Week Same-Weekday Mean,5,7,434.61,525.79
+4-Week Same-Weekday Mean,6,7,522.54,664.88
+4-Week Same-Weekday Mean,7,7,689.86,788.35
+"Holt-Winters (Add, Damped)",1,7,533.32,666.03
+"Holt-Winters (Add, Damped)",2,7,437.77,692.56
+"Holt-Winters (Add, Damped)",3,8,520.83,910.4
+"Holt-Winters (Add, Damped)",4,7,832.12,999.61
+"Holt-Winters (Add, Damped)",5,7,471.75,574.59
+"Holt-Winters (Add, Damped)",6,7,449.68,632.17
+"Holt-Winters (Add, Damped)",7,7,497.42,569.12
+"Holt-Winters (Add, No Trend)",1,7,534.44,666.92
+"Holt-Winters (Add, No Trend)",2,7,438.58,693.15
+"Holt-Winters (Add, No Trend)",3,8,521.33,910.95
+"Holt-Winters (Add, No Trend)",4,7,832.87,1000.41
+"Holt-Winters (Add, No Trend)",5,7,472.09,575.11
+"Holt-Winters (Add, No Trend)",6,7,450.66,632.7
+"Holt-Winters (Add, No Trend)",7,7,496.37,568.54
+"SARIMA(0,1,1)(0,1,1,7)",1,7,521.83,665.86
+"SARIMA(0,1,1)(0,1,1,7)",2,7,416.72,692.49
+"SARIMA(0,1,1)(0,1,1,7)",3,8,506.65,916.88
+"SARIMA(0,1,1)(0,1,1,7)",4,7,850.04,1014.83
+"SARIMA(0,1,1)(0,1,1,7)",5,7,468.62,572.71
+"SARIMA(0,1,1)(0,1,1,7)",6,7,410.11,599.94
+"SARIMA(0,1,1)(0,1,1,7)",7,7,500.52,564.13
+"SARIMA(1,1,1)(0,1,1,7)",1,7,507.19,682.57
+"SARIMA(1,1,1)(0,1,1,7)",2,7,405.63,745.97
+"SARIMA(1,1,1)(0,1,1,7)",3,8,525.35,973.13
+"SARIMA(1,1,1)(0,1,1,7)",4,7,917.83,1091.45
+"SARIMA(1,1,1)(0,1,1,7)",5,7,558.15,642.99
+"SARIMA(1,1,1)(0,1,1,7)",6,7,510.35,648.9
+"SARIMA(1,1,1)(0,1,1,7)",7,7,500.99,622.37
+Seasonal Naive (Lag 7),1,7,1139.79,1276.68
+Seasonal Naive (Lag 7),2,7,620.29,950.35
+Seasonal Naive (Lag 7),3,8,588.38,1106.44
+Seasonal Naive (Lag 7),4,7,1135.57,1345.91
+Seasonal Naive (Lag 7),5,7,286.14,376.31
+Seasonal Naive (Lag 7),6,7,471.86,606.42
+Seasonal Naive (Lag 7),7,7,583.57,653.44

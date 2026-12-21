@@ -1,0 +1,8 @@
+Forecast_Date,Day_of_Week,Selected_Model,Predicted_Total,Predicted_Total_Float,Seasonal_Naive_Prediction,Lower_Interval,Upper_Interval
+2026-12-01,Tuesday,"SARIMA(0,1,1)(0,1,1,7)",2511,2510.84,2417,1241,3781
+2026-12-02,Wednesday,"SARIMA(0,1,1)(0,1,1,7)",2433,2433.03,1577,1094,3772
+2026-12-03,Thursday,"SARIMA(0,1,1)(0,1,1,7)",2332,2331.55,765,927,3736
+2026-12-04,Friday,"SARIMA(0,1,1)(0,1,1,7)",1595,1595.47,1047,129,3062
+2026-12-05,Saturday,"SARIMA(0,1,1)(0,1,1,7)",1059,1058.57,1987,0,2586
+2026-12-06,Sunday,"SARIMA(0,1,1)(0,1,1,7)",744,744.44,1202,0,2329
+2026-12-07,Monday,"SARIMA(0,1,1)(0,1,1,7)",1927,1926.95,1777,286,3567

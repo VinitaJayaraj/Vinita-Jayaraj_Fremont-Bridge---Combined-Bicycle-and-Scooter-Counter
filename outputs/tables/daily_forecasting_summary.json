@@ -1,0 +1,293 @@
+{
+  "cutoff_date": "2026-11-30",
+  "forecast_dates": [
+    "2026-12-01",
+    "2026-12-02",
+    "2026-12-03",
+    "2026-12-04",
+    "2026-12-05",
+    "2026-12-06",
+    "2026-12-07"
+  ],
+  "selected_model": "SARIMA(0,1,1)(0,1,1,7)",
+  "diagnostics": {
+    "cutoff_date": "2026-11-30",
+    "n_calendar_days": 1430,
+    "n_complete_days": 1423,
+    "n_imputed_for_ts_tests_only": 7,
+    "adf_level": {
+      "statistic": -2.3125,
+      "p_value": 0.1679611727000372,
+      "used_lag": 22,
+      "stationary_at_5pct": false
+    },
+    "adf_diff1": {
+      "statistic": -11.0087,
+      "p_value": 6.406855032679045e-20,
+      "used_lag": 21,
+      "stationary_at_5pct": true
+    },
+    "adf_seasonal_diff7": {
+      "statistic": -9.4713,
+      "p_value": 4.098840205534872e-16,
+      "used_lag": 21,
+      "stationary_at_5pct": true
+    },
+    "adf_diff1_and_diff7": {
+      "statistic": -14.6323,
+      "p_value": 3.735291781429043e-27,
+      "used_lag": 24,
+      "stationary_at_5pct": true
+    },
+    "autocorrelations": {
+      "lag_1": 0.7675,
+      "lag_2": 0.5447,
+      "lag_3": 0.408,
+      "lag_6": 0.6711,
+      "lag_7": 0.7583,
+      "lag_14": 0.7459,
+      "lag_21": 0.7258,
+      "lag_28": 0.697
+    },
+    "stl_strength": {
+      "trend_strength": 0.7874,
+      "seasonal_strength": 0.5805,
+      "residual_std": 529.67,
+      "total_std": 1306.51
+    }
+  },
+  "sarima_fit_diagnostics": {
+    "SARIMA(0,1,1)(0,1,1,7)": {
+      "aic": 22324.35,
+      "bic": 22340.11,
+      "converged": true,
+      "ljungbox_p_lag7": 0.0,
+      "ljungbox_p_lag14": 0.0,
+      "resid_mean": -7.51,
+      "resid_std": 649.7
+    },
+    "SARIMA(1,1,1)(0,1,1,7)": {
+      "aic": 22204.17,
+      "bic": 22225.19,
+      "converged": true,
+      "ljungbox_p_lag7": 0.942,
+      "ljungbox_p_lag14": 0.8286,
+      "resid_mean": -12.97,
+      "resid_std": 622.51
+    }
+  },
+  "comparison_primary": [
+    {
+      "Model": "SARIMA(0,1,1)(0,1,1,7)",
+      "N_Folds": 8,
+      "N_Days_Scored": 50,
+      "MAE": 524.56,
+      "RMSE": 740.78,
+      "MAPE": 28.64,
+      "sMAPE": 20.01,
+      "WAPE": 17.21,
+      "Bias": 336.19,
+      "Interpretation": "Selected (lowest RMSE; -23.4% vs. Seasonal Naive)"
+    },
+    {
+      "Model": "Holt-Winters (Add, Damped)",
+      "N_Folds": 8,
+      "N_Days_Scored": 50,
+      "MAE": 534.42,
+      "RMSE": 741.13,
+      "MAPE": 28.93,
+      "sMAPE": 20.37,
+      "WAPE": 17.54,
+      "Bias": 324.92,
+      "Interpretation": "-23.4% RMSE vs. Seasonal Naive"
+    },
+    {
+      "Model": "Holt-Winters (Add, No Trend)",
+      "N_Folds": 8,
+      "N_Days_Scored": 50,
+      "MAE": 534.91,
+      "RMSE": 741.64,
+      "MAPE": 28.96,
+      "sMAPE": 20.39,
+      "WAPE": 17.55,
+      "Bias": 325.4,
+      "Interpretation": "-23.3% RMSE vs. Seasonal Naive"
+    },
+    {
+      "Model": "SARIMA(1,1,1)(0,1,1,7)",
+      "N_Folds": 8,
+      "N_Days_Scored": 50,
+      "MAE": 560.08,
+      "RMSE": 795.29,
+      "MAPE": 31.33,
+      "sMAPE": 21.4,
+      "WAPE": 18.38,
+      "Bias": 459.68,
+      "Interpretation": "-17.8% RMSE vs. Seasonal Naive"
+    },
+    {
+      "Model": "4-Week Same-Weekday Mean",
+      "N_Folds": 8,
+      "N_Days_Scored": 50,
+      "MAE": 669.78,
+      "RMSE": 902.22,
+      "MAPE": 34.97,
+      "sMAPE": 23.78,
+      "WAPE": 21.98,
+      "Bias": 586.06,
+      "Interpretation": "-6.7% RMSE vs. Seasonal Naive"
+    },
+    {
+      "Model": "Seasonal Naive (Lag 7)",
+      "N_Folds": 8,
+      "N_Days_Scored": 50,
+      "MAE": 687.35,
+      "RMSE": 967.06,
+      "MAPE": 34.23,
+      "sMAPE": 24.05,
+      "WAPE": 22.56,
+      "Bias": 394.95,
+      "Interpretation": "Mandatory baseline (t-7 same weekday)"
+    }
+  ],
+  "comparison_pre_outage_robustness": [
+    {
+      "Model": "SARIMA(1,1,1)(0,1,1,7)",
+      "N_Folds": 8,
+      "N_Days_Scored": 56,
+      "MAE": 452.86,
+      "RMSE": 663.56,
+      "MAPE": 16.92,
+      "sMAPE": 13.96,
+      "WAPE": 12.73,
+      "Bias": 360.81
+    },
+    {
+      "Model": "SARIMA(0,1,1)(0,1,1,7)",
+      "N_Folds": 8,
+      "N_Days_Scored": 56,
+      "MAE": 504.65,
+      "RMSE": 685.88,
+      "MAPE": 18.07,
+      "sMAPE": 15.15,
+      "WAPE": 14.19,
+      "Bias": 316.64
+    },
+    {
+      "Model": "Holt-Winters (Add, No Trend)",
+      "N_Folds": 8,
+      "N_Days_Scored": 56,
+      "MAE": 508.12,
+      "RMSE": 688.67,
+      "MAPE": 18.3,
+      "sMAPE": 15.3,
+      "WAPE": 14.28,
+      "Bias": 320.4
+    },
+    {
+      "Model": "Holt-Winters (Add, Damped)",
+      "N_Folds": 8,
+      "N_Days_Scored": 56,
+      "MAE": 508.48,
+      "RMSE": 688.77,
+      "MAPE": 18.31,
+      "sMAPE": 15.31,
+      "WAPE": 14.29,
+      "Bias": 320.7
+    },
+    {
+      "Model": "4-Week Same-Weekday Mean",
+      "N_Folds": 8,
+      "N_Days_Scored": 56,
+      "MAE": 524.85,
+      "RMSE": 740.34,
+      "MAPE": 18.78,
+      "sMAPE": 15.55,
+      "WAPE": 14.75,
+      "Bias": 398.01
+    },
+    {
+      "Model": "Seasonal Naive (Lag 7)",
+      "N_Folds": 8,
+      "N_Days_Scored": 56,
+      "MAE": 635.77,
+      "RMSE": 894.51,
+      "MAPE": 20.91,
+      "sMAPE": 19.1,
+      "WAPE": 17.87,
+      "Bias": 177.62
+    }
+  ],
+  "final_forecast": [
+    {
+      "Forecast_Date": "2026-12-01",
+      "Day_of_Week": "Tuesday",
+      "Selected_Model": "SARIMA(0,1,1)(0,1,1,7)",
+      "Predicted_Total": 2511,
+      "Predicted_Total_Float": 2510.84,
+      "Seasonal_Naive_Prediction": 2417,
+      "Lower_Interval": 1241,
+      "Upper_Interval": 3781
+    },
+    {
+      "Forecast_Date": "2026-12-02",
+      "Day_of_Week": "Wednesday",
+      "Selected_Model": "SARIMA(0,1,1)(0,1,1,7)",
+      "Predicted_Total": 2433,
+      "Predicted_Total_Float": 2433.03,
+      "Seasonal_Naive_Prediction": 1577,
+      "Lower_Interval": 1094,
+      "Upper_Interval": 3772
+    },
+    {
+      "Forecast_Date": "2026-12-03",
+      "Day_of_Week": "Thursday",
+      "Selected_Model": "SARIMA(0,1,1)(0,1,1,7)",
+      "Predicted_Total": 2332,
+      "Predicted_Total_Float": 2331.55,
+      "Seasonal_Naive_Prediction": 765,
+      "Lower_Interval": 927,
+      "Upper_Interval": 3736
+    },
+    {
+      "Forecast_Date": "2026-12-04",
+      "Day_of_Week": "Friday",
+      "Selected_Model": "SARIMA(0,1,1)(0,1,1,7)",
+      "Predicted_Total": 1595,
+      "Predicted_Total_Float": 1595.47,
+      "Seasonal_Naive_Prediction": 1047,
+      "Lower_Interval": 129,
+      "Upper_Interval": 3062
+    },
+    {
+      "Forecast_Date": "2026-12-05",
+      "Day_of_Week": "Saturday",
+      "Selected_Model": "SARIMA(0,1,1)(0,1,1,7)",
+      "Predicted_Total": 1059,
+      "Predicted_Total_Float": 1058.57,
+      "Seasonal_Naive_Prediction": 1987,
+      "Lower_Interval": 0,
+      "Upper_Interval": 2586
+    },
+    {
+      "Forecast_Date": "2026-12-06",
+      "Day_of_Week": "Sunday",
+      "Selected_Model": "SARIMA(0,1,1)(0,1,1,7)",
+      "Predicted_Total": 744,
+      "Predicted_Total_Float": 744.44,
+      "Seasonal_Naive_Prediction": 1202,
+      "Lower_Interval": 0,
+      "Upper_Interval": 2329
+    },
+    {
+      "Forecast_Date": "2026-12-07",
+      "Day_of_Week": "Monday",
+      "Selected_Model": "SARIMA(0,1,1)(0,1,1,7)",
+      "Predicted_Total": 1927,
+      "Predicted_Total_Float": 1926.95,
+      "Seasonal_Naive_Prediction": 1777,
+      "Lower_Interval": 286,
+      "Upper_Interval": 3567
+    }
+  ]
+}

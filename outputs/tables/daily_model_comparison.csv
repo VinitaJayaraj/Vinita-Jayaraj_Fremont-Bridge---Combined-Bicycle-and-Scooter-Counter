@@ -1,0 +1,7 @@
+Model,N_Folds,N_Days_Scored,MAE,RMSE,MAPE,sMAPE,WAPE,Bias,Interpretation
+"SARIMA(0,1,1)(0,1,1,7)",8,50,524.56,740.78,28.64,20.01,17.21,336.19,Selected (lowest RMSE; -23.4% vs. Seasonal Naive)
+"Holt-Winters (Add, Damped)",8,50,534.42,741.13,28.93,20.37,17.54,324.92,-23.4% RMSE vs. Seasonal Naive
+"Holt-Winters (Add, No Trend)",8,50,534.91,741.64,28.96,20.39,17.55,325.4,-23.3% RMSE vs. Seasonal Naive
+"SARIMA(1,1,1)(0,1,1,7)",8,50,560.08,795.29,31.33,21.4,18.38,459.68,-17.8% RMSE vs. Seasonal Naive
+4-Week Same-Weekday Mean,8,50,669.78,902.22,34.97,23.78,21.98,586.06,-6.7% RMSE vs. Seasonal Naive
+Seasonal Naive (Lag 7),8,50,687.35,967.06,34.23,24.05,22.56,394.95,Mandatory baseline (t-7 same weekday)

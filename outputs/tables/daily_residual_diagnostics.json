@@ -1,0 +1,38 @@
+{
+  "SARIMA(0,1,1)(0,1,1,7)": {
+    "model": "SARIMA(0,1,1)(0,1,1,7)",
+    "n_residuals": 1416,
+    "mean": -8.28,
+    "std": 649.5,
+    "skewness": -0.449,
+    "kurtosis_excess": 1.416,
+    "jarque_bera_stat": 165.93,
+    "jarque_bera_p": 9.309624474130802e-37,
+    "ljung_box_p": {
+      "lag_7": 0.0,
+      "lag_14": 0.0,
+      "lag_21": 0.0,
+      "lag_28": 0.0
+    },
+    "resid_acf_lag7": -0.0117,
+    "resid_acf_lag14": 0.0601
+  },
+  "SARIMA(1,1,1)(0,1,1,7)": {
+    "model": "SARIMA(1,1,1)(0,1,1,7)",
+    "n_residuals": 1416,
+    "mean": -13.69,
+    "std": 622.27,
+    "skewness": -0.496,
+    "kurtosis_excess": 1.657,
+    "jarque_bera_stat": 220.13,
+    "jarque_bera_p": 1.586133608266572e-48,
+    "ljung_box_p": {
+      "lag_7": 0.9468,
+      "lag_14": 0.804,
+      "lag_21": 0.64,
+      "lag_28": 0.5174
+    },
+    "resid_acf_lag7": 0.0148,
+    "resid_acf_lag14": 0.0509
+  }
+}

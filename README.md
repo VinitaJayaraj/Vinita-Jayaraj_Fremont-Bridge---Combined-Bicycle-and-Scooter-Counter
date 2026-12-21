@@ -1,2 +1,122 @@
 # Vinita-Jayaraj_Fremont-Bridge---Combined-Bicycle-and-Scooter-Counter
+
 Exploratory Data Analysis and Time Series Forecasting of Fremont Bridge bicycle crossings using Python, featuring data cleaning, statistical insights, seasonal-naive benchmarking, and predictive modelling.
+
+## Project Overview
+
+A complete, reproducible Data Science project analyzing hourly and daily bicycle crossings on Seattle's Fremont Bridge (**1 January 2023 – 30 November 2026**) and forecasting daily total crossings for **1–7 December 2026** with strict historical-cutoff leakage prevention.
+
+- **Official Dataset:** Fremont Bridge Combined Bicycle and Scooter Counter (`65db-xm6k`)
+- **Provider:** City of Seattle Open Data Portal
+- **Official Page:** https://cos-data.seattle.gov/Transportation/Fremont-Bridge-Combined-Bicycle-and-Scooter-Counte/65db-xm6k/data_preview
+- **Primary CSV Endpoint:** https://cos-data.seattle.gov/api/v3/views/65db-xm6k/export.csv?accessType=DOWNLOAD
+- **Alternative CSV Endpoint:** https://cos-data.seattle.gov/api/views/65db-xm6k/rows.csv?accessType=DOWNLOAD
+- **Raw Data Size & Provenance:** `data/raw/fremont_bridge_bicycle_counter_raw.csv` (**124,139 rows × 4 columns, 4.96 MB**), preserved unmodified with SHA-256 verification in `data/raw/dataset_metadata.json`. Because this is a public City of Seattle Open Data CSV under 5 MB, it is included in the repository for out-of-the-box reproducibility; running `python src/data_acquisition.py` re-fetches directly from the official endpoint.
+- **GitHub Repository:** https://github.com/VinitaJayaraj/Vinita-Jayaraj_Fremont-Bridge---Combined-Bicycle-and-Scooter-Counter
+
+## Repository Structure
+
+```
+.
+├── .gitignore
+├── requirements.txt
+├── run_all.py                          # Single-command end-to-end pipeline runner
+├── README.md
+├── data/
+│   ├── raw/                            # Unmodified official CSV + dataset_metadata.json
+│   └── processed/                      # Cleaned hourly CSV + daily aggregated CSV
+├── src/
+│   ├── config.py                       # Centralized paths, URLs, cutoffs, seeds & palette
+│   ├── data_acquisition.py             # Official download, HTTP & CSV validation
+│   ├── data_cleaning.py                # DST audit, outage detection & daily aggregation
+│   ├── data_quality_report.py          # Standalone auditable data-quality CSV & MD
+│   ├── exploratory_analysis.py         # Descriptive stats, yearly/monthly/weekday/hourly EDA
+│   ├── evaluation.py                   # MAE, RMSE, MAPE, sMAPE, WAPE, bias helpers
+│   ├── forecasting.py                  # Daily diagnostics, rolling validation & 7-day forecast
+│   ├── forecasting_diagnostics.py      # Cross-fold variability, horizon errors & residuals
+│   ├── optional_hourly_forecasting.py  # Optional 168-hour weekly seasonality stretch
+│   ├── generate_reports.py             # 2-page ReportLab PDF generators
+│   ├── build_notebooks.py              # Generates & executes all 4 Jupyter notebooks
+│   └── verify_project.py               # Independent automated QA checklist
+├── notebooks/
+│   ├── 01_data_inspection.ipynb
+│   ├── 02_exploratory_data_analysis.ipynb
+│   ├── 03_daily_forecasting.ipynb
+│   └── 04_hourly_forecasting.ipynb
+├── outputs/
+│   ├── charts/                         # 19 high-resolution PNG figures
+│   ├── tables/                         # Data-quality, EDA, validation, residual & QA tables
+│   ├── forecasts/                      # daily_forecast.csv + hourly_forecast_dec2026.csv
+│   └── reports/                        # insights_report.pdf + technical_forecasting_report.pdf
+└── reports/                            # Mirror copies of both 2-page PDF reports
+```
+
+## Quickstart & Reproducibility
+
+```bash
+# 1. Install dependencies
+pip install -r requirements.txt
+
+# 2. Run the entire end-to-end workflow (uses fixed RANDOM_SEED=42 from src/config.py)
+python run_all.py
+
+# Optional flags:
+python run_all.py --skip-download      # Reuse verified local raw CSV
+python run_all.py --skip-notebooks     # Skip re-executing Jupyter notebooks
+python run_all.py --skip-optional      # Run mandatory tasks only (skip hourly stretch)
+```
+
+Individual modules can also be run sequentially:
+1. `python src/data_acquisition.py` — download & validate raw official CSV
+2. `python src/data_cleaning.py` — clean hourly data, handle DST/outages, aggregate daily
+3. `python src/data_quality_report.py` — generate `outputs/tables/data_quality_report.{csv,md}`
+4. `python src/exploratory_analysis.py` — generate EDA statistics, tables & charts
+5. `python src/forecasting.py` — run diagnostics, 8-fold validation & 7-day forecast
+6. `python src/forecasting_diagnostics.py` — cross-fold variability, horizon errors & residuals
+7. `python src/optional_hourly_forecasting.py` — optional 168-hour forecast
+8. `python src/generate_reports.py` — generate both verified 2-page PDF reports
+9. `python src/build_notebooks.py` — build & execute all four Jupyter notebooks
+10. `python src/verify_project.py` — run independent QA assertions & update `qa_checklist.md`
+
+## Key Results Summary
+
+### Data Quality (`2023-01-01` to `2026-11-30`)
+- **34,320 hourly rows** (**1,430 calendar days**); zero duplicate rows, zero duplicate timestamps, zero missing hourly slots, zero negatives, and zero `Total != West + East` mismatches.
+- **4 Spring Forward `02:00 AM` rows (`NaN`)**: non-existent local hours in `America/Los_Angeles`; those 23-hour days remain complete and are not imputed.
+- **4 Fall Back `01:00 AM` rows**: combined repeated-hour readings (flagged and kept intact).
+- **Sensor outages excluded from daily totals (7 / 1,430 days)**: `2023-04-18` (11 `NaN` hours) and `2026-11-13 00:00` – `2026-11-18 12:00` (133 consecutive zero-logged outage hours, incl. 76 daytime hours vs. **0** outside the outage). All **352** genuine overnight zeros (`23:00–05:00`) are preserved.
+- **Complete daily observations:** **1,423 / 1,430 (99.51%)**. See `outputs/tables/data_quality_report.md` for full traceability.
+
+### Exploratory Data Analysis
+- **Total crossings (complete days):** **4,045,883** (mean **2,843.2/day**, median **2,727**, SD **1,309.3**, IQR **1,946**).
+- **Equivalent Jan–Nov multi-year growth:** **2,589.8/day** (2023) → **2,656.7** (+2.6%, 2024) → **2,938.6** (+10.6%, 2025) → **3,600.8** (+22.5%, 2026; **+39.0%** vs. 2023).
+- **Seasonality:** July peak (**4,062.1/day**) vs. December trough (**1,407.9/day**) — **2.89×** swing.
+- **Commuting pattern:** Weekdays average **3,160.3/day** vs. weekends **2,051.7/day** (**1.54×**, *p* < 10⁻⁵⁶); bimodal weekday peaks at **08:00 (370.6/hr)** and **17:00 (420.8/hr)** vs. unimodal weekend peak at **14:00 (190.2/hr)**.
+- **Sidewalk structural break:** At `2025-07-01 00:00`, East sidewalk share at 5:00 PM abruptly jumped from **31.2%** to **74.1%** (mirroring West). Forecasting `Total` exclusively insulates models from this shift.
+
+### Daily Time Series Forecasting (Cutoff: 30 Nov 2026; Univariate `Total` Only)
+- **Primary 8-fold chronological rolling-origin validation** (Oct 6 – Nov 30, 2026; 50 complete days scored):
+  - **Selected Model:** `SARIMA(0,1,1)(0,1,1,7)` — MAE **524.56**, RMSE **740.78**, MAPE **28.64%**, WAPE **17.21%** (**−23.4% RMSE vs. Seasonal Naive**).
+  - **Mandatory Baseline:** `Seasonal Naive (Lag 7)` — MAE **687.35**, RMSE **967.06**, MAPE **34.23%**, WAPE **22.56%**.
+- **Robustness check (8 intact pre-outage weeks ending Nov 12, 2026; 56/56 days):** `SARIMA(1,1,1)(0,1,1,7)` ranked first (RMSE **663.56**), followed closely by `SARIMA(0,1,1)(0,1,1,7)` (**685.88**) and Holt-Winters (**688.67**), all well ahead of Seasonal Naive (**894.51**).
+- **Final 7-day forecast (Dec 1–7, 2026):** **12,601** total crossings (`outputs/forecasts/daily_forecast.csv`), avoiding the Thanksgiving (`765`) and Black Friday (`1,047`) lag-7 holiday distortion present in Seasonal Naive (`10,772`).
+- **Optional hourly stretch (`s = 168`):** `Hourly Seasonal Naive (Lag 168)` achieved lowest RMSE (**69.26** crossings/hr, MAE **38.74**) across 4 rolling weekly windows (539 scored hours), saved in `outputs/forecasts/hourly_forecast_dec2026.csv`.
+
+## Key Deliverables
+
+- **Task 1 Report (2 pages):** `outputs/reports/insights_report.pdf` (mirrored in `reports/`)
+- **Task 2 Report (2 pages):** `outputs/reports/technical_forecasting_report.pdf` (mirrored in `reports/`)
+- **Forecast CSVs:** `outputs/forecasts/daily_forecast.csv`, `outputs/forecasts/hourly_forecast_dec2026.csv`
+- **Data-Quality & QA:** `outputs/tables/data_quality_report.md`, `outputs/tables/qa_checklist.md`
+- **Executed Notebooks:** `notebooks/01_data_inspection.ipynb` – `04_hourly_forecasting.ipynb`
+- **Charts (19 PNGs):** `outputs/charts/`
+
+## How These Data Science Skills Apply to SaaS Products
+
+> **Note:** The insights and forecasts in this repository are based **exclusively** on the public City of Seattle Fremont Bridge dataset, which contains **no Document360 or Kovai.co customer data**. The points below illustrate **potential applications** of the exact methodologies demonstrated here to SaaS knowledge-base analytics products such as Kovai.co's **Document360** (which tracks article views and reads, reader behaviour, search queries, zero-result searches, article feedback, and Eddy AI search interactions).
+
+- **A. Time Series Forecasting:** The same seasonal differencing, weekly lag benchmarking (`t − 7`), rolling-origin validation, and prediction-interval workflow used here to forecast bridge crossings could be applied to predict future search demand, article views, and Eddy AI search interaction volume—helping product and infrastructure teams plan capacity and detect unexpected demand shifts early.
+- **B. Exploratory Data Analysis (EDA):** Decomposing activity by weekday vs. weekend, hour of day, and month-over-month equivalent periods translates directly to analysing reader engagement patterns, peak documentation usage windows, and long-term adoption changes across article reads, search queries, and feedback scores.
+- **C. Missing-Data Analysis:** Distinguishing genuine zeros (e.g., quiet overnight hours) from logging outages (e.g., 133 consecutive zero-logged hours) and timezone/DST effects is directly analogous to auditing incomplete analytics telemetry or tracking gaps before drawing conclusions from zero-result search rates or feedback counts.
+- **D. Anomaly Detection:** Separating real peak/holiday shifts (summer weekdays, Thanksgiving) from instrumentation breaks (abrupt `2025-07-01` West/East sidewalk reversal) mirrors monitoring SaaS metrics for sudden spikes in zero-result searches, broken tracking events, or unusual shifts in Eddy AI query volume.
+- **E. Model Evaluation:** Enforcing strict chronological cutoffs, comparing complex models against simple seasonal baselines across multiple rolling windows (rather than a single favourable period), and verifying residual diagnostics reflect the exact governance required before deploying predictive features into a production analytics platform.

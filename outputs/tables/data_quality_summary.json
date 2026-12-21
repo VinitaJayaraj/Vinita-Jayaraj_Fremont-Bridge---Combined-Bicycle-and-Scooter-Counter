@@ -1,0 +1,184 @@
+{
+  "full_dataset_inspection": {
+    "full_rows": 124139,
+    "full_columns": 4,
+    "column_names": [
+      "Date",
+      "Fremont Bridge Sidewalks, south of N 34th St Total",
+      "Fremont Bridge Sidewalks, south of N 34th St Cyclist West Sidewalk",
+      "Fremont Bridge Sidewalks, south of N 34th St Cyclist East Sidewalk"
+    ],
+    "unparsed_dates": 0,
+    "earliest_timestamp": "2012-10-02 13:00:00",
+    "latest_timestamp": "2026-11-30 23:00:00",
+    "exact_duplicate_rows": 0,
+    "duplicate_timestamps": 0,
+    "missing_total_full": 30,
+    "missing_west_full": 30,
+    "missing_east_full": 30,
+    "total_vs_sidewalks_mismatches_full": 0,
+    "rows_after_2026_11_30": 0,
+    "rows_before_2023_01_01": 89819,
+    "rows_in_analysis_period": 34320
+  },
+  "analysis_period_quality": {
+    "analysis_start": "2023-01-01 00:00:00",
+    "analysis_end": "2026-11-30 23:00:00",
+    "total_hourly_rows": 34320,
+    "expected_naive_hourly_slots": 34320,
+    "missing_naive_hourly_timestamps": 0,
+    "exact_duplicate_rows": 0,
+    "duplicate_timestamps": 0,
+    "total_vs_sidewalks_mismatches": 0,
+    "negative_values": {
+      "Total_raw": 0,
+      "West_raw": 0,
+      "East_raw": 0
+    },
+    "non_integer_values": {
+      "Total_raw": 0,
+      "West_raw": 0,
+      "East_raw": 0
+    },
+    "before_cleaning": {
+      "missing_total_count": 15,
+      "missing_total_pct": 0.0437,
+      "zero_total_count": 485,
+      "zero_total_pct": 1.4132,
+      "min_total": 0.0,
+      "max_total": 951.0
+    },
+    "flag_counts": {
+      "valid": 34168,
+      "sensor_outage_zero": 133,
+      "sensor_outage_nan": 11,
+      "dst_spring_forward_nonexistent": 4,
+      "dst_fall_back_combined_hour": 4
+    },
+    "dst_spring_forward_dates": [
+      "2023-03-12",
+      "2024-03-10",
+      "2025-03-09",
+      "2026-03-08"
+    ],
+    "dst_fall_back_dates": [
+      "2023-11-05",
+      "2024-11-03",
+      "2025-11-02",
+      "2026-11-01"
+    ],
+    "outage_nan_window": {
+      "count": 11,
+      "start": "2023-04-18 00:00:00",
+      "end": "2023-04-18 10:00:00"
+    },
+    "outage_zero_window": {
+      "count": 133,
+      "start": "2026-11-13 00:00:00",
+      "end": "2026-11-18 12:00:00",
+      "daytime_zeros_outside_outage_06_22": 0
+    },
+    "after_cleaning": {
+      "valid_total_count": 34172,
+      "missing_total_nan_excluding_dst": 144,
+      "missing_total_nan_including_dst": 148,
+      "missing_total_pct_of_real_hours": 0.4196,
+      "genuine_zero_total_count": 352,
+      "genuine_zero_hour_distribution": {
+        "0": 15,
+        "1": 74,
+        "2": 116,
+        "3": 114,
+        "4": 24,
+        "5": 7,
+        "23": 2
+      },
+      "min_total": 0.0,
+      "max_total": 951.0
+    },
+    "sidewalk_direction_shift": {
+      "transition_timestamp": "2025-07-01 00:00:00",
+      "mean_east_share_5pm_pre_2025_07": 0.3118,
+      "mean_east_share_5pm_post_2025_07": 0.7408
+    },
+    "boundary_notes": {
+      "2026-11-12_23h_total": 2.0,
+      "2026-11-18_13h_total": 28.0
+    }
+  },
+  "daily_aggregation": {
+    "total_calendar_days": 1430,
+    "complete_days": 1423,
+    "incomplete_days": 7,
+    "complete_days_pct": 99.5105,
+    "incomplete_day_details": [
+      {
+        "date": "2023-04-18",
+        "day_name": "Tuesday",
+        "n_valid_hours": 13,
+        "expected_hours": 24,
+        "n_outage_nan_hours": 11,
+        "n_outage_zero_hours": 0,
+        "raw_sum": 1215.0
+      },
+      {
+        "date": "2026-11-13",
+        "day_name": "Friday",
+        "n_valid_hours": 0,
+        "expected_hours": 24,
+        "n_outage_nan_hours": 0,
+        "n_outage_zero_hours": 24,
+        "raw_sum": 0.0
+      },
+      {
+        "date": "2026-11-14",
+        "day_name": "Saturday",
+        "n_valid_hours": 0,
+        "expected_hours": 24,
+        "n_outage_nan_hours": 0,
+        "n_outage_zero_hours": 24,
+        "raw_sum": 0.0
+      },
+      {
+        "date": "2026-11-15",
+        "day_name": "Sunday",
+        "n_valid_hours": 0,
+        "expected_hours": 24,
+        "n_outage_nan_hours": 0,
+        "n_outage_zero_hours": 24,
+        "raw_sum": 0.0
+      },
+      {
+        "date": "2026-11-16",
+        "day_name": "Monday",
+        "n_valid_hours": 0,
+        "expected_hours": 24,
+        "n_outage_nan_hours": 0,
+        "n_outage_zero_hours": 24,
+        "raw_sum": 0.0
+      },
+      {
+        "date": "2026-11-17",
+        "day_name": "Tuesday",
+        "n_valid_hours": 0,
+        "expected_hours": 24,
+        "n_outage_nan_hours": 0,
+        "n_outage_zero_hours": 24,
+        "raw_sum": 0.0
+      },
+      {
+        "date": "2026-11-18",
+        "day_name": "Wednesday",
+        "n_valid_hours": 11,
+        "expected_hours": 24,
+        "n_outage_nan_hours": 0,
+        "n_outage_zero_hours": 13,
+        "raw_sum": 1693.0
+      }
+    ],
+    "daily_total_min_complete": 105.0,
+    "daily_total_max_complete": 6755.0,
+    "daily_total_mean_complete": 2843.21,
+    "daily_total_median_complete": 2727.0
+  }
+}

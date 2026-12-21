@@ -1,0 +1,22 @@
+Metric,Value
+Raw full dataset rows,124139
+Raw full dataset columns,4
+Full dataset earliest timestamp,2012-10-02 13:00:00
+Full dataset latest timestamp,2026-11-30 23:00:00
+Analysis window,2023-01-01 to 2026-11-30
+Hourly rows in analysis window,34320
+Expected naive hourly slots,34320
+Missing naive hourly timestamps,0
+Exact duplicate rows,0
+Duplicate timestamps,0
+Total != West + East mismatches,0
+Raw missing Total values (incl. 4 DST 02:00 AM),15
+DST Spring Forward non-existent 02:00 AM rows,4
+DST Fall Back combined 01:00 AM rows,4
+Sensor outage NaN hours (2023-04-18 00-10),11
+Sensor outage zero hours (2026-11-13 00 to 11-18 12),133
+Genuine overnight zero Total hours preserved,352
+Calendar days in analysis window,1430
+Complete valid daily observations,1423
+Incomplete outage days (set to NaN),7
+Data completeness (daily %),99.51%

@@ -1,0 +1,39 @@
+{
+  "dataset_name": "Fremont Bridge Bicycle Counter (Combined Bicycle and Scooter Counter)",
+  "provider": "City of Seattle Open Data Portal",
+  "official_page_url": "https://cos-data.seattle.gov/Transportation/Fremont-Bridge-Combined-Bicycle-and-Scooter-Counte/65db-xm6k/data_preview",
+  "primary_csv_url": "https://cos-data.seattle.gov/api/v3/views/65db-xm6k/export.csv?accessType=DOWNLOAD",
+  "alternative_csv_url": "https://cos-data.seattle.gov/api/views/65db-xm6k/rows.csv?accessType=DOWNLOAD",
+  "source_url_used": "https://cos-data.seattle.gov/api/v3/views/65db-xm6k/export.csv?accessType=DOWNLOAD",
+  "acquisition_method": "direct_http_download",
+  "recorded_at_utc": "2026-12-21T04:38:59.511145+00:00",
+  "raw_file": "data/raw/fremont_bridge_bicycle_counter_raw.csv",
+  "notes": "",
+  "validation": {
+    "columns": [
+      "Date",
+      "Fremont Bridge Sidewalks, south of N 34th St Total",
+      "Fremont Bridge Sidewalks, south of N 34th St Cyclist West Sidewalk",
+      "Fremont Bridge Sidewalks, south of N 34th St Cyclist East Sidewalk"
+    ],
+    "column_count": 4,
+    "row_count": 124139,
+    "bad_width_rows": 0,
+    "first_row": [
+      "11/30/2026 11:00:00 PM",
+      "18",
+      "3",
+      "15"
+    ],
+    "last_row": [
+      "10/02/2012 01:00:00 PM",
+      "55",
+      "48",
+      "7"
+    ],
+    "file_size_bytes": 4955807,
+    "sha256": "9c439e3f89c5c79ccac29db3ba10b3e0a5e5bc7cd7f88b83131cd6cca10e81bc",
+    "http_status": 200,
+    "content_type": "text/csv; charset=utf-8"
+  }
+}
